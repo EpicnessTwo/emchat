@@ -2,16 +2,19 @@
   "name": "EmChat",
   "private": true,
   "scripts": {
-    "build": "gridsome build",
-    "develop": "gridsome develop",
-    "explore": "gridsome explore",
-    "predeploy": "npm run build",
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "generate": "nuxt generate",
+    "predeploy": "npm run generate",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "axios": "^1.7.2",
     "gh-pages": "^6.1.1",
-    "gridsome": "^0.7.0",
     "tmi.js": "^1.8.5"
+  },
+  "devDependencies": {
+    "nuxt": "^3.13.0"
   }
 }
