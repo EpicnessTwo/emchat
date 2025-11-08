@@ -1,6 +1,7 @@
 <template>
   <div class="chat-message px-6 py-4 pb-6 mt-12 rounded-xl relative" :class="{
     'rainbow': messageFlare === 'rainbow',
+    'cosmic': messageFlare === 'cosmic',
     'w-full': !isSingleEmote && !isDualEmote,
     'text-center': isSingleEmote || isDualEmote,
     'bg-orange-600': props.halloween && props.oddEven,
@@ -165,6 +166,8 @@ if (props.tags['display-name'] === 'EpicKittyXP') {
 // Animations
 if (props.tags['animation-id'] === 'rainbow-eclipse') {
   messageFlare = 'rainbow';
+} else if (props.tags['animation-id'] === 'cosmic-abyss') {
+  messageFlare = 'cosmic';
 }
 
 const parsedMessage = computed(() => parseMessage(props.message, props.tags.emotes));
@@ -278,7 +281,19 @@ function randomRotation() {
   left: -10px;
   width: calc(100% + 20px);
   height: calc(100% + 20px);
-  background: linear-gradient(45deg, #fb0094, #0000ff, #00ff00, #ffff00, #ff0000, #fb0094, #0000ff, #00ff00, #ffff00, #ff0000);
+  background: linear-gradient(
+      45deg,
+      #fb0094,
+      #0000ff,
+      #00ff00,
+      #ffff00,
+      #ff0000,
+      #fb0094,
+      #0000ff,
+      #00ff00,
+      #ffff00,
+      #ff0000
+  );
   background-size: 400%;
   animation: rainbow 20s linear infinite;
   filter: blur(16px);
@@ -288,6 +303,46 @@ function randomRotation() {
 }
 
 .rainbow:before {
+  content: "";
+  position: absolute;
+  background: white;
+  border-radius: 0.75rem;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+.cosmic:after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  background: linear-gradient(
+      45deg,
+      #ff00ff,
+      #ff66cc,
+      #cc00ff,
+      #9933ff,
+      #ff0099,
+      #ff00ff,
+      #ff66cc,
+      #cc00ff,
+      #9933ff,
+      #ff0099
+  );
+  background-size: 400%;
+  animation: rainbow 20s linear infinite;
+  filter: blur(16px);
+  border-radius: 0.75rem;
+  opacity: 0.9;
+  z-index: -2;
+}
+
+.cosmic:before {
   content: "";
   position: absolute;
   background: white;

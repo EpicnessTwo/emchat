@@ -1,6 +1,6 @@
 <template>
   <div class="max-w-screen">
-    <Chat channel="cohhcarnage" />
+    <Chat channel="epickittyxp" />
   </div>
 </template>
 
