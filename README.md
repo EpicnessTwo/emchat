@@ -1,14 +1,20 @@
-# Default starter for Gridsome
+# EmChat (Nuxt 3)
 
-This is the project you get when you run `gridsome create new-project`.
+This project has been upgraded from Gridsome to Nuxt 3.
 
-### 1. Install Gridsome CLI tool if you don't have
+## Scripts
 
-`npm install --global @gridsome/cli`
+- `npm run dev`: Start dev server
+- `npm run build`: Build for production
+- `npm run preview`: Preview production build
+- `npm run generate`: Generate static site for GitHub Pages
+- `npm run deploy`: Deploy `dist` to GitHub Pages
 
-### 2. Create a Gridsome project
+## GitHub Pages
 
-1. `gridsome create my-gridsome-site` to install default starter
-2. `cd my-gridsome-site` to open the folder
-3. `gridsome develop` to start a local dev server at `http://localhost:8080`
-4. Happy coding 🎉🙌
+Configured for GitHub Pages at `/emchat` via `app.baseURL` and Nitro `github_pages` preset. The static output is in `dist` after `npm run generate`.
+
+## Notes
+
+- Tailwind is loaded via CDN in `nuxt.config.ts`.
+- Chat overlay runs client-side only (`ssr: false`).
